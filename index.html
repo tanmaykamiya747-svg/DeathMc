@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home • CrashNetwork</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <nav>
+      <ul>
+        <li><a href="#gamemodes">Game Modes</a></li>
+        <li><a href="#store">Store</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="">Rules</a></li>
+      </ul>
+    </nav>
+
+
+  </header>
+
+    <!-- Banner -->
+     <div class="banner">
+            <!-- Banner image -->
+        <div class="banner-image"></div>
+            <h1 class="server-name"><a href="#" rel="noopener noreferrer"><img src="img/1000003689-removebg-preview.png" alt=""></a></h1>
+            <section id="welcome-section" class="welcome-section">
+  <h2>Welcome to CrashNetwork</h2>
+  <p>
+    CrashNetwork is a premium Minecraft community offering exciting gamemodes, 
+    friendly players, and unforgettable adventures. Whether you want to battle 
+    in Bedwars, survive the wilderness, or steal hearts in Lifesteal, we've got 
+    something for everyone!
+  </p>
+</section>
+            <div class="buttons">
+              <div class="minecraft-info" id="copyInfo">
+                <div class="player-count" id="playerCount">Loading...</div>
+                <div class="server-ip" id="serverIp">...</div>
+                <div class="tooltip" id="tooltip">Click to copy</div>
+              </div>
+           
+              <a href="https://discord.gg/[your_server_name]" target="_blank" class="discord-btn">Join Discord</a>
+            </div>
+            <!-- Bouncing arrow -->
+            <div class="scroll-down" onclick="scrollToGamemodes()">
+              <span>↓</span>
+            </div>
+      </div>
+
+<div id="gam"></div>
+
+  <!-- Main content -->
+
+
+    <!-- Gamemodes -->
+    <section id="gamemodes" class="gamemodes">
+    
+      <h2>Game Modes</h2>
+<div class="game-modes">
+    <div class="card">
+        <img src="img/Hardcore_Heart_Full.png" alt="Lifesteal">
+        <h3>Lifesteal</h3>
+        <a href="#" class="read-more">Read More →</a>
+    </div>
+    <div class="card">
+        <img src="img/Diamond_Sword.png" alt="Survival">
+        <h3>Survival</h3>
+        <a href="#" class="read-more">Read More →</a>
+    </div>
+    <div class="card">
+        <img src="img/Red_Bed.png" alt="Bedwars">
+        <h3>Bedwars</h3>
+        <a href="#" class="read-more">Read More →</a>
+    </div>
+</div>
+    </section>
+
+
+  <!-- Store -->
+  <section id="store" class="store">
+    <h2>Our Store</h2>
+    <div class="store-section">
+      <div class="store-item">
+        <img src="img/crate.jpg" alt="Crates">
+        <h3>Crates</h3>
+      </div>
+      <div class="store-item">
+        <img src="img/keys.jpg" alt="Keys">
+        <h3>Keys</h3>
+      </div>
+    </div>
+    <a class="store-link" href="#">Visit our store →</a>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+  <h2>Contact Us</h2>
+  <p>Email: <a href="mailto:[your_contact]">[your_contact]</a></p>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Crash Network. All rights reserved.</p>
+  </footer>
+<script>
+function scrollToGamemodes() {
+  document.getElementById('gam').scrollIntoView({ behavior: 'smooth' });
+}
+
+// Server IP
+const serverIP = "[your_ip]"; // Replace with your IP
+document.getElementById("serverIp").textContent = serverIP;
+
+// Fetch player count
+fetch(`https://api.mcsrvstat.us/2/${serverIP}`)
+  .then(res => res.json())
+  .then(data => {
+    if (data.online) {
+      document.getElementById("playerCount").textContent =
+        `${data.players.online} Players Online`;
+    } else {
+      document.getElementById("playerCount").textContent = "Server Offline";
+      document.getElementById("playerCount").style.color = "#ff5555";
+    }
+  })
+  .catch(() => {
+    document.getElementById("playerCount").textContent = "Error Loading";
+    document.getElementById("playerCount").style.color = "#ffaa00";
+  });
+
+// Copy to clipboard
+document.getElementById("copyInfo").addEventListener("click", () => {
+  navigator.clipboard.writeText(serverIP).then(() => {
+    const tooltip = document.getElementById("tooltip");
+    tooltip.textContent = "Copied!";
+    setTimeout(() => tooltip.textContent = "Click to copy", 1500);
+  });
+});
+</script>
+</body>
+</html>

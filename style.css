@@ -1,0 +1,463 @@
+@font-face {
+  font-family: 'Minecraft';
+  src: url('./Minecraft.ttf');
+}
+
+/* ==========================
+   THEME VARIABLES
+   ========================== */
+:root {
+  --font-main: 'Minecraft', sans-serif;
+
+  /* Backgrounds */
+  --color-bg-main: #020301;
+  --color-bg-header: rgba(0, 0, 0, 0.6);
+  --color-bg-banner-overlay-top: rgba(0, 0, 0, 0.85);
+  --color-bg-banner-overlay-mid: rgba(0, 0, 0, 0.6);
+  --color-bg-banner-overlay-bottom: rgba(0, 0, 0, 0);
+  --color-bg-scroll-btn: #303030;
+  --color-bg-scroll-btn-hover: rgba(64, 64, 64, 0.575);
+  --color-bg-welcome: rgba(0, 0, 0, 0.3);
+  --color-bg-card: #1a1a1a;
+  --color-bg-store-link: #ff1616;
+  --color-bg-store-link-hover: #ae2727;
+  --color-bg-footer: #0000008a;
+
+  /* Text colors */
+  --color-text-main: #fff;
+  --color-text-muted: #ddd;
+  --color-text-link: #fff;
+  --color-text-link-hover: red;
+  --color-text-shadow-hover: #ff4444ee;
+  --color-heading: red;
+  --color-readmore: #fd3939;
+  --color-readmore-hover: #ae2727;
+  --color-discord-btn: #5865F2;
+
+  /* Player count */
+  --color-player-count: #ff0000;
+  --color-player-offline: #ff5555;
+  --color-player-error: #ffaa00;
+
+  /* Tooltip */
+  --color-tooltip-bg: rgba(0, 0, 0, 0.85);
+  --color-tooltip-text: #fff;
+}
+
+/* ==========================
+   BASE STYLES
+   ========================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: var(--font-main);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-bg-main);
+  color: var(--color-text-main);
+}
+
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: var(--color-bg-header);
+  backdrop-filter: blur(6px);
+  z-index: 999;
+}
+
+header nav {
+  max-width: 1100px;
+  margin: auto;
+  padding: 0.8rem 1.5rem;
+}
+
+header nav ul {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  list-style: none;
+  gap: 2rem;
+}
+
+header nav ul li a {
+  color: var(--color-text-link);
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 1rem;
+  letter-spacing: 0.5px;
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+header nav ul li a:hover {
+  color: var(--color-text-link-hover);
+  text-shadow: 0 0 8px var(--color-text-shadow-hover);
+}
+
+/* ==========================
+   BANNER
+   ========================== */
+.banner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 100vh;
+  padding: 2rem;
+  margin-top: 2rem;
+  overflow: hidden;
+}
+
+.banner::before {
+  content: "";
+  position: absolute;
+  margin-top: 5rem;
+  top: 0px;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    to top,
+    var(--color-bg-banner-overlay-top) 0%,
+    var(--color-bg-banner-overlay-mid) 50%,
+    var(--color-bg-banner-overlay-bottom) 100%
+  );
+  pointer-events: none;
+}
+
+.banner > * {
+  position: relative;
+}
+
+.banner-image {
+  display: none;
+}
+
+.server-name {
+  animation: bounce 1.5s infinite;
+}
+
+@keyframes bounce {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(3px); }
+  100% { transform: translateY(0px); }
+}
+
+.buttons {
+  align-content: center;
+  user-select: none;
+}
+
+button, .discord-btn {
+  color: var(--color-text-main);
+  border: none;
+  padding: 0.6rem 1.2rem;
+  margin: 0.3rem;
+  margin-left: 2rem;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+.discord-btn {
+  top: -33rem;
+  left: 17rem;
+  background: var(--color-discord-btn);
+  text-decoration: none;
+  position: relative;
+  display: inline-block;
+}
+
+.scroll-down {
+  background-color: var(--color-bg-scroll-btn);
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  margin-bottom: 2rem;
+  padding-bottom: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 2rem;
+  animation: bounce-scroll 1.5s infinite;
+  transition: all 0.3s ease;
+}
+
+.scroll-down:hover {
+  background-color: var(--color-bg-scroll-btn-hover);
+}
+
+@keyframes bounce-scroll {
+  0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-10px); }
+  60% { transform: translateY(-5px); }
+}
+
+/* ==========================
+   SERVER INFO
+   ========================== */
+.minecraft-info {
+  top: -33rem;
+  right: 21rem;
+  display: inline-block;
+  text-align: center;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-family: var(--font-main);
+  cursor: pointer;
+  position: relative;
+}
+
+.player-count {
+  margin-right: 50px;
+  font-size: 24px;
+  font-weight: bold;
+  color: var(--color-player-count);
+  text-shadow: 0 0 5px var(--color-player-count), 0 0 10px var(--color-player-count);
+}
+
+.server-ip {
+  font-size: 14px;
+  color: var(--color-text-main);
+  margin-top: 4px;
+  transition: all 0.3s ease;
+}
+
+.server-ip:hover {
+  transform: translateY(5px);
+}
+
+.tooltip {
+  visibility: hidden;
+  background: var(--color-tooltip-bg);
+  color: var(--color-tooltip-text);
+  font-size: 12px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  position: absolute;
+  bottom: -28px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.minecraft-info:hover .tooltip {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* ==========================
+   WELCOME SECTION
+   ========================== */
+.welcome-section {
+  padding: 4rem 2rem;
+  text-align: center;
+  background: var(--color-bg-welcome);
+  border-radius: 12px;
+  margin-top: -3rem;
+  max-width: 900px;
+}
+
+.welcome-section h2 {
+  font-size: 2.5rem;
+  color: var(--color-heading);
+  text-shadow: 0 0 10px rgba(255, 0, 0, 0.6);
+  margin-bottom: 1rem;
+}
+
+.welcome-section p {
+  font-size: 1.2rem;
+  line-height: 1.8;
+  color: var(--color-text-muted);
+  max-width: 750px;
+  margin: auto;
+}
+
+/* ==========================
+   GAMEMODES
+   ========================== */
+.gamemodes {
+  margin-top: 5rem;
+}
+
+.gamemodes h2 {
+  text-align: center;
+  font-size: 28px;
+}
+
+.game-modes {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 20px;
+}
+
+.card {
+  text-align: center;
+  background: var(--color-bg-card);
+  border-radius: 15px;
+  overflow: visible;
+  width: 250px;
+  padding: 20px;
+  transition: all 0.3s ease;
+}
+
+.card:nth-child(1) {
+  margin-top: 8px;
+  transform: rotate(-2deg);
+}
+
+.card:nth-child(3) {
+  margin-top: 8px;
+  transform: rotate(2deg);
+}
+
+.card:nth-child(1):hover {
+  margin-bottom: -16px;
+  transform: translateY(-15px);
+}
+
+.card:nth-child(2):hover {
+  transform: translateY(-10px);
+}
+
+.card:nth-child(3):hover {
+  margin-bottom: -16px;
+  transform: translateY(-15px);
+}
+
+.card img {
+  width: 25%;
+  border-radius: 10px;
+}
+
+.card h3 {
+  margin-bottom: 220px;
+  font-size: 20px;
+}
+
+.read-more {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 8px 15px;
+  color: var(--color-readmore);
+  border-radius: 5px;
+  text-decoration: none;
+  transition: all 0.5s ease;
+}
+
+.read-more:hover {
+  color: var(--color-readmore-hover);
+}
+
+/* ==========================
+   STORE
+   ========================== */
+.store {
+  padding: 4rem 2rem;
+  text-align: center;
+}
+
+.store h2 {
+  font-size: 2rem;
+  margin-bottom: 2rem;
+}
+
+.store-section {
+  display: grid;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+
+.store-item {
+  border-radius: 15px;
+  padding: 20px;
+  text-align: center;
+  width: 250px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.store-item h3 {
+  margin-bottom: 1rem;
+  font-size: 1.5rem;
+}
+
+.store-item img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+.store-link {
+  display: inline-block;
+  margin-top: 2rem;
+  padding: 10px 20px;
+  background: var(--color-bg-store-link);
+  color: var(--color-text-main);
+  border-radius: 5px;
+  text-decoration: none;
+  transition: background 0.3s ease;
+}
+
+.store-link:hover {
+  background: var(--color-bg-store-link-hover);
+}
+
+/* ==========================
+   CONTACT
+   ========================== */
+#contact {
+  padding: 4rem 2rem;
+  background: var(--color-bg-main);
+  text-align: center;
+}
+
+#contact h2 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  color: var(--color-heading);
+}
+
+#contact p {
+  font-size: 1.1rem;
+  margin-top: 0.5rem;
+}
+
+#contact a {
+  color: rgb(150, 1, 1);
+  text-decoration: none;
+  font-weight: bolder;
+  transition: all 0.3s ease;
+}
+
+#contact a:hover {
+  text-shadow: 0 0 6px var(--color-text-shadow-hover);
+  color: var(--color-heading);
+}
+
+/* ==========================
+   FOOTER
+   ========================== */
+footer {
+  padding: 2rem;
+  background: var(--color-bg-footer);
+  text-align: center;
+}
+
+#gam {
+  position: relative;
+  top: -5rem;
+}
